@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wadani Foods - Premium Red Cowpeas from Somalia</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+        
+        :root {
+            --deep-black: #0a0a0a;
+            --midnight-blue: #1a1a2e;
+            --dark-slate: #16213e;
+            --rose-gold: #e8b4a0;
+            --copper: #b87333;
+            --warm-copper: #cd7f32;
+            --pearl-white: #f8f6f0;
+            --soft-gray: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--deep-black);
+            color: var(--pearl-white);
+            overflow-x: hidden;
+            cursor: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: var(--rose-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: all 0.15s ease;
+            box-shadow: 0 0 20px var(--rose-gold);
+        }
+
+        .cursor-ring {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--rose-gold);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transition: all 0.3s ease;
+            opacity: 0.6;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, var(--deep-black), var(--midnight-blue), var(--dark-slate));
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--rose-gold);
+            border-radius: 60px;
+            padding: 18px 50px;
+            z-index: 1000;
+            transition: all 0.4s ease;
+        }
+
+        .header:hover {
+            background: rgba(0, 0, 0, 0.9);
+            transform: translateX(-50%) translateY(-3px);
+            box-shadow: 0 25px 50px rgba(232, 180, 160, 0.2);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--rose-gold), var(--copper));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 35px;
+        }
+
+        .nav-links a {
+            color: var(--pearl-white);
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--rose-gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--rose-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-slideshow {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, 
+                rgba(10, 10, 10, 0.4) 0%, 
+                rgba(26, 26, 46, 0.8) 70%, 
+                rgba(0, 0, 0, 0.9) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 700px;
+            padding: 0 20px;
+        }
+
+        .hero-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--rose-gold);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeInUp 2s ease 0.5s both;
+        }
+
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--pearl-white), var(--rose-gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            opacity: 0;
+            animation: fadeInUp 2s ease 0.8s both;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: rgba(248, 246, 240, 0.8);
+            margin-bottom: 3rem;
+            letter-spacing: 1px;
+            opacity: 0;
+            animation: fadeInUp 2s ease 1.1s both;
+        }
+
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .cta-luxury {
+            display: inline-block;
+            padding: 20px 45px;
+            background: linear-gradient(135deg, var(--rose-gold), var(--copper));
+            color: var(--deep-black);
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            opacity: 0;
+            animation: fadeInUp 2s ease 1.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-luxury::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .cta-luxury:hover::before {
+            left: 100%;
+        }
+
+        .cta-luxury:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(232, 180, 160, 0.4);
+        }
+
+        /* Product Gallery Section */
+        .product-gallery {
+            padding: 120px 0;
+            background: var(--soft-gray);
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--rose-gold);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rose-gold), var(--copper));
+            border-radius: 2px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            margin-bottom: 80px;
+        }
+
+        .gallery-slideshow {
+            position: relative;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .gallery-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .gallery-slide.active {
+            opacity: 1;
+        }
+
+        .slideshow-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: var(--rose-gold);
+            transform: scale(1.2);
+        }
+
+        .product-info {
+            max-width: 500px;
+        }
+
+        .product-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--rose-gold);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .product-description {
+            font-size: 1.1rem;
+            color: rgba(248, 246, 240, 0.9);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(232, 180, 160, 0.2);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .features-list li:hover {
+            background: rgba(232, 180, 160, 0.1);
+            padding-left: 10px;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: var(--rose-gold);
+            font-weight: bold;
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        /* Image Gallery Section */
+        .image-gallery {
+            padding: 120px 0;
+            background: var(--midnight-blue);
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 250px;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(26, 26, 46, 0.8), rgba(232, 180, 160, 0.6));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* Nutrition Section */
+        .nutrition {
+            padding: 120px 0;
+            background: var(--dark-slate);
+            position: relative;
+        }
+
+        .nutrition::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="1" fill="rgba(232,180,160,0.1)"/><circle cx="20" cy="20" r="0.5" fill="rgba(232,180,160,0.05)"/><circle cx="80" cy="80" r="1.5" fill="rgba(232,180,160,0.08)"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+
+        .nutrition-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 25px;
+            margin-top: 60px;
+        }
+
+        .nutrition-card {
+            background: linear-gradient(145deg, var(--soft-gray), var(--midnight-blue));
+            border: 1px solid var(--rose-gold);
+            border-radius: 20px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nutrition-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(232, 180, 160, 0.1), transparent);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            border-radius: 20px;
+        }
+
+        .nutrition-card:hover::before {
+            opacity: 1;
+        }
+
+        .nutrition-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(232, 180, 160, 0.3);
+            border-color: var(--copper);
+        }
+
+        .nutrition-value {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+            margin-bottom: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .nutrition-label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--pearl-white);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 120px 0;
+            background: var(--deep-black);
+            position: relative;
+        }
+
+        .contact::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 70%, rgba(232, 180, 160, 0.1) 0%, transparent 70%);
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .contact-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--rose-gold);
+            margin-bottom: 20px;
+        }
+
+        .contact-desc {
+            font-size: 1.2rem;
+            color: rgba(248, 246, 240, 0.8);
+            font-weight: 300;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .contact-card {
+            background: linear-gradient(145deg, var(--soft-gray), var(--dark-slate));
+            border: 1px solid var(--rose-gold);
+            border-radius: 25px;
+            padding: 50px 40px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--rose-gold), var(--copper));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .contact-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .contact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            background: linear-gradient(145deg, var(--midnight-blue), var(--dark-slate));
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--rose-gold);
+            margin-bottom: 2rem;
+        }
+
+        .contact-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--pearl-white);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card p {
+            color: rgba(248, 246, 240, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--midnight-blue);
+            color: var(--pearl-white);
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid var(--rose-gold);
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            body { cursor: auto; }
+            .cursor, .cursor-ring { display: none; }
+            
+            .header {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                transform: none;
+                border-radius: 0;
+                padding: 20px;
+            }
+
+            .nav { flex-direction: column; gap: 20px; }
+            .nav-links { gap: 25px; }
+            
+            .hero-title { font-size: 2.8rem; }
+            .product-title { font-size: 2.5rem; }
+            .section-title { font-size: 2.5rem; }
+            
+            .gallery-grid { 
+                grid-template-columns: 1fr; 
+                gap: 60px; 
+                text-align: center;
+            }
+            
+            .container { padding: 0 20px; }
+            .gallery-slideshow { height: 300px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="cursor"></div>
+    <div class="cursor-ring"></div>
+
+    <!-- Section 1: Header -->
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">Wadani Foods</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#nutrition">Nutrition</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Section 2: Hero -->
+    <section class="hero" id="home">
+        <div class="hero-slideshow">
+            <div class="hero-slide active" style="background-image: url('https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1586201375761-83865001e31c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"></div>
+            <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1593113598332-cd288d649433?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80')"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-brand">Wadani Foods</div>
+            <h1 class="hero-title">Premium Red Cowpeas</h1>
+            <p class="hero-subtitle">Luxury Heritage • Authentic Somalia • Premium Quality</p>
+            <a href="#contact" class="cta-luxury">Discover Excellence</a>
+        </div>
+    </section>
+
+    <!-- Section 3: Product Gallery -->
+    <section class="product-gallery" id="products">
+        <div class="container">
+            <h2 class="section-title">Our Premium Products</h2>
+            <div class="gallery-grid">
+                <div class="gallery-slideshow">
+                    <div class="gallery-slide active" style="background-image: url('https://images.unsplash.com/photo-1516594798947-e65505dbb29d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="gallery-slide" style="background-image: url('https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="gallery-slide" style="background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')"></div>
+                    <div class="slideshow-dots">
+                        <span class="dot active" data-slide="0"></span>
+                        <span class="dot" data-slide="1"></span>
+                        <span class="dot" data-slide="2"></span>
+                    </div>
+                </div>
+                
+                <div class="product-info">
+                    <h2 class="product-title">Red Cowpeas (Rote Bohnen)</h2>
+                    <p class="product-description">
+                        Experience the authentic taste of Somalia with our premium red cowpeas. 
+                        Hand-selected from the finest harvests, each grain represents our commitment 
+                        to traditional quality and nutritional excellence.
+                    </p>
+                    
+                    <ul class="features-list">
+                        <li>100% Natural and Organic</li>
+                        <li>Directly sourced from Somalia</li>
+                        <li>Rich in protein and essential nutrients</li>
+                        <li>No artificial additives or preservatives</li>
+                        <li>Traditional processing methods</li>
+                        <li>Premium quality assurance</li>
+                    </ul>
+                    
+                    <a href="#contact" class="cta-luxury">Get Quote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Image Gallery -->
+    <section class="image-gallery" id="gallery">
+        <div class="container">
+            <h2 class="section-title">Product Gallery</h2>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Red Cowpeas Close-up">
+                    <div class="gallery-overlay">Premium Quality</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1545082138-db17aafe2061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Farming Process">
+                    <div class="gallery-overlay">Farm to Table</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1587049352846-4a222e784d38?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Packaging Process">
+                    <div class="gallery-overlay">Quality Packaging</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518843875459-f738682238a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Traditional Cooking">
+                    <div class="gallery-overlay">Traditional Use</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: Nutrition -->
+    <section class="nutrition" id="nutrition">
+        <div class="container">
+            <div class="nutrition-container">
+                <h2 class="section-title" style="color: var(--rose-gold);">Nutritional Information</h2>
+                <div class="nutrition-grid">
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">1100</div>
+                        <div class="nutrition-label">kJ Energy</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">14g</div>
+                        <div class="nutrition-label">Fat</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">0g</div>
+                        <div class="nutrition-label">Carbs</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">10g</div>
+                        <div class="nutrition-label">Calcium</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">50g</div>
+                        <div class="nutrition-label">Protein</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">0.5g</div>
+                        <div class="nutrition-label">Fiber</div>
+                    </div>
+                    <div class="nutrition-card">
+                        <div class="nutrition-value">20g</div>
+                        <div class="nutrition-label">Sodium</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Contact -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-content">
+                <h2 class="contact-title">Connect with Wadani Foods</h2>
+                <p class="contact-desc">Ready to experience premium quality? Build lasting partnerships.</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📍</div>
+                    <h3>Our Location</h3>
+                    <p>Logiakiscide: 2713<br>Hageaoom: 2001<br>Premium Distribution Hub</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">📞</div>
+                    <h3>Direct Contact</h3>
+                    <p>Tel: 96400188199<br>Business Hours: 8AM - 6PM<br>Bulk Orders Welcome</p>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">🏢</div>
+                    <h3>Wadani Foods</h3>
+                    <p>Premium Quality Assured<br>Authentic Somali Heritage<br>International Standards</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 60px;">
+                <a href="tel:96400188199" class="cta-luxury">Call Now for Orders</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p style="font-weight: 300; letter-spacing: 1px;">© 2024 Wadani Foods • Premium Somali Heritage • Global Excellence</p>
+        </div>
+    </footer>
+
+    <script>
+        // Custom Cursor System
+        const cursor = document.querySelector('.cursor');
+        const cursorRing = document.querySelector('.cursor-ring');
+
+        if (cursor && cursorRing && window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                cursor.style.left = e.clientX + 'px';
+                cursor.style.top = e.clientY + 'px';
+                
+                setTimeout(() => {
+                    cursorRing.style.left = e.clientX + 'px';
+                    cursorRing.style.top = e.clientY + 'px';
+                }, 100);
+            });
+
+            document.querySelectorAll('a, .gallery-item, .nutrition-card, .contact-card').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'scale(1.5)';
+                    cursor.style.background = 'var(--copper)';
+                    cursorRing.style.transform = 'scale(1.5)';
+                    cursorRing.style.borderColor = 'var(--copper)';
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'scale(1)';
+                    cursor.style.background = 'var(--rose-gold)';
+                    cursorRing.style.transform = 'scale(1)';
+                    cursorRing.style.borderColor = 'var(--rose-gold)';
+                });
+            });
+        }
+
+        // Hero Slideshow
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        let currentHeroSlide = 0;
+
+        function nextHeroSlide() {
+            heroSlides[currentHeroSlide].classList.remove('active');
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            heroSlides[currentHeroSlide].classList.add('active');
+        }
+
+        setInterval(nextHeroSlide, 5000);
+
+        // Product Gallery Slideshow
+        const gallerySlides = document.querySelectorAll('.gallery-slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            gallerySlides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = index;
+            
+            gallerySlides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+
+        function nextSlide() {
+            showSlide((currentSlide + 1) % gallerySlides.length);
+        }
+
+        setInterval(nextSlide, 4000);
+
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => showSlide(index));
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Header Scroll Effects
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            
+            if (scrolled > 100) {
+                header.style.background = 'rgba(10, 10, 10, 0.95)';
+                header.style.borderColor = 'var(--copper)';
+                header.style.boxShadow = '0 5px 30px rgba(0,0,0,0.5)';
+            } else {
+                header.style.background = 'rgba(0, 0, 0, 0.7)';
+                header.style.borderColor = 'var(--rose-gold)';
+                header.style.boxShadow = 'none';
+            }
+        });
+
+        // Intersection Observer for Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -30px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Setup scroll animations
+        document.querySelectorAll('.nutrition-card, .contact-card, .gallery-item').forEach((el, index) => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = `all 0.6s ease ${index * 0.1}s`;
+            observer.observe(el);
+        });
+
+        // Mobile optimizations
+        if (window.innerWidth <= 768) {
+            document.querySelector('.bg-animation').style.animation = 'none';
+            document.querySelector('.bg-animation').style.background = 'var(--midnight-blue)';
+        }
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth <= 768) {
+                if (cursor) cursor.style.display = 'none';
+                if (cursorRing) cursorRing.style.display = 'none';
+            } else {
+                if (cursor) cursor.style.display = 'block';
+                if (cursorRing) cursorRing.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>
